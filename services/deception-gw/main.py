@@ -135,6 +135,7 @@ async def root() -> RedirectResponse:
 @app.get("/login", response_class=HTMLResponse)
 async def login_page(request: Request) -> Response:
     return templates.TemplateResponse(
+        request,
         "login.html",
         {"request": request, "company": config.COMPANY_NAME, "error": None},
     )
@@ -180,6 +181,7 @@ async def login_submit(
     if delay:
         await asyncio.sleep(delay)
     return templates.TemplateResponse(
+        request,
         "login.html",
         {
             "request": request,
@@ -213,6 +215,7 @@ async def dashboard(request: Request) -> Response:
         "revenue_q2": "NOK 84.2M",
     }
     response = templates.TemplateResponse(
+        request,
         "dashboard.html",
         {
             "request": request,
@@ -240,6 +243,7 @@ async def admin_users(request: Request) -> Response:
         return RedirectResponse(url="/login", status_code=302)
     maze.advance(session, 3)
     response = templates.TemplateResponse(
+        request,
         "admin_users.html",
         {"request": request, "company": config.COMPANY_NAME},
     )
@@ -288,6 +292,7 @@ async def admin_files(request: Request, error: str | None = None) -> Response:
     sandbox = _get_sandbox(session["session_id"])
     uploads = sandbox.fs.get("/var/www/uploads")
     response = templates.TemplateResponse(
+        request,
         "admin_files.html",
         {
             "request": request,
@@ -360,6 +365,7 @@ async def admin_shell(request: Request, cmd: str = Form("")) -> Response:
     )
     uploads = sandbox.fs.get("/var/www/uploads")
     response = templates.TemplateResponse(
+        request,
         "admin_files.html",
         {
             "request": request,
@@ -393,6 +399,7 @@ async def admin_config(request: Request) -> Response:
         user_agent=ua,
     )
     response = templates.TemplateResponse(
+        request,
         "admin_config.html",
         {
             "request": request,
@@ -423,6 +430,7 @@ async def admin_backup(request: Request) -> Response:
         user_agent=ua,
     )
     response = templates.TemplateResponse(
+        request,
         "admin_backup.html",
         {
             "request": request,
@@ -438,6 +446,7 @@ async def admin_backup(request: Request) -> Response:
 @app.exception_handler(404)
 async def not_found(request: Request, exc: Any) -> Response:
     return templates.TemplateResponse(
+        request,
         "404.html",
         {"request": request, "company": config.COMPANY_NAME},
         status_code=404,

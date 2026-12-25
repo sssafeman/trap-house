@@ -143,6 +143,7 @@ async def health() -> dict[str, str]:
 async def dashboard(request: Request) -> HTMLResponse:
     """Serve the main dashboard page."""
     return templates.TemplateResponse(
+        request,
         "dashboard.html",
         {
             "request": request,
